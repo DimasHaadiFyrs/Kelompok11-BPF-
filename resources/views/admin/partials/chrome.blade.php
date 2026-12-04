@@ -127,45 +127,45 @@
                                     <span>Dashboard</span>
                                 </a>
                             </li>
-                            <li class="nav-item">
+                            {{-- <li class="nav-item">
                                 <a class="nav-link" href="#!" rel="noopener">
                                     <i class="bi bi-rocket-takeoff"></i>
                                     <span>Go Pro</span>
                                     <span class="badge bg-danger rounded-pill ms-auto">Hot</span>
                                 </a>
-                            </li>
-                            <li class="nav-item">
+                            </li> --}}
+                            {{-- <li class="nav-item">
                                 <a class="nav-link" href="#">
                                     <i class="bi bi-graph-up"></i>
                                     <span>Analytics</span>
                                 </a>
-                            </li>
-                            <li class="nav-item">
+                            </li> --}}
+                            {{-- <li class="nav-item">
                                 <a class="nav-link" href="#">
                                     <i class="bi bi-people"></i>
                                     <span>Users</span>
                                 </a>
-                            </li>
+                            </li> --}}
                             <li class="nav-item">
                                 <a class="nav-link active" href="{{ url('/admin') }}">
                                     <i class="bi bi-box"></i>
                                     <span>Products</span>
                                 </a>
                             </li>
-                            <li class="nav-item">
+                            {{-- <li class="nav-item">
                                 <a class="nav-link" href="#">
                                     <i class="bi bi-bag-check"></i>
                                     <span>Orders</span>
                                 </a>
-                            </li>
-                            <li class="nav-item">
+                            </li> --}}
+                            {{-- <li class="nav-item">
                                 <a class="nav-link" href="#">
                                     <i class="bi bi-ui-checks"></i>
                                     <span>Forms</span>
                                     <span class="badge bg-success rounded-pill ms-auto">New</span>
                                 </a>
-                            </li>
-                            <li class="nav-item">
+                            </li> --}}
+                            {{-- <li class="nav-item">
                                 <a class="nav-link" href="#" data-bs-toggle="collapse" data-bs-target="#elementsSubmenu" aria-expanded="false">
                                     <i class="bi bi-puzzle"></i>
                                     <span>Elements</span>
@@ -221,35 +221,41 @@
                                                 <i class="bi bi-table"></i>
                                                 <span>Tables</span>
                                             </a>
-                                        </li>
+                                        </li> 
                                     </ul>
                                 </div>
-                            </li>
-                            <li class="nav-item">
+                            </li> --}}
+                            {{-- <li class="nav-item">
                                 <a class="nav-link" href="#">
                                     <i class="bi bi-file-earmark-text"></i>
                                     <span>Reports</span>
                                 </a>
-                            </li>
-                            <li class="nav-item">
+                            </li> --}}
+                            {{-- <li class="nav-item">
                                 <a class="nav-link" href="#">
                                     <i class="bi bi-chat-dots"></i>
                                     <span>Messages</span>
                                     <span class="badge bg-danger rounded-pill ms-auto">3</span>
                                 </a>
-                            </li>
-                            <li class="nav-item">
+                            </li> --}}
+                            {{-- <li class="nav-item">
                                 <a class="nav-link" href="#">
                                     <i class="bi bi-calendar-event"></i>
                                     <span>Calendar</span>
                                 </a>
-                            </li>
+                            </li> --}}
                             <li class="nav-item">
+                                <a class="nav-link" href="#">
+                                    <i class="bi bi-gear"></i>
+                                    <span>Settings</span>
+                                </a>
+                            </li>
+                            {{-- <li class="nav-item">
                                 <a class="nav-link" href="#">
                                     <i class="bi bi-folder2-open"></i>
                                     <span>Files</span>
                                 </a>
-                            </li>
+                            </li> --}}
                             <li class="nav-item">
                                 <a class="nav-link" href="#" data-bs-toggle="collapse" data-bs-target="#pagesSubmenu" aria-expanded="false" aria-controls="pagesSubmenu">
                                     <i class="bi bi-file-earmark"></i>
@@ -288,30 +294,30 @@
                                                 <span>Two-step verification</span>
                                             </a>
                                         </li>
-                                        <li class="nav-item">
+                                        {{-- <li class="nav-item">
                                             <a class="nav-link" href="#">
                                                 <i class="bi bi-lock"></i>
                                                 <span>Lock screen</span>
                                             </a>
-                                        </li>
-                                        <li class="nav-item">
+                                        </li> --}}
+                                        {{-- <li class="nav-item">
                                             <a class="nav-link" href="#">
                                                 <i class="bi bi-exclamation-circle"></i>
                                                 <span>404 not found</span>
                                             </a>
-                                        </li>
-                                        <li class="nav-item">
+                                        </li> --}}
+                                        {{-- <li class="nav-item">
                                             <a class="nav-link" href="#">
                                                 <i class="bi bi-exclamation-triangle"></i>
                                                 <span>500 server error</span>
                                             </a>
-                                        </li>
-                                        <li class="nav-item">
+                                        </li> --}}
+                                        {{-- <li class="nav-item">
                                             <a class="nav-link" href="#">
                                                 <i class="bi bi-tools"></i>
                                                 <span>Maintenance</span>
                                             </a>
-                                        </li>
+                                        </li> --}}
                                     </ul>
                                 </div>
                             </li>

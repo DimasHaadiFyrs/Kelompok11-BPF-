@@ -1,0 +1,56 @@
+<?php
+
+// Pesan validasi Bahasa Indonesia. Kunci yang tidak ada di sini otomatis memakai bahasa Inggris bawaan Laravel.
+return [
+    'after_or_equal' => ':attribute tidak boleh sebelum :date.',
+    'alpha_dash' => ':attribute hanya boleh berisi huruf, angka, strip (-), dan underscore (_).',
+    'array' => ':attribute harus berupa array.',
+    'boolean' => ':attribute harus bernilai benar atau salah.',
+    'date' => ':attribute bukan tanggal yang valid.',
+    'exists' => ':attribute yang dipilih tidak valid.',
+    'in' => ':attribute yang dipilih tidak valid.',
+    'integer' => ':attribute harus berupa angka bulat.',
+    'max' => [
+        'array' => ':attribute tidak boleh lebih dari :max item.',
+        'numeric' => ':attribute tidak boleh lebih dari :max.',
+        'string' => ':attribute tidak boleh lebih dari :max karakter.',
+    ],
+    'min' => [
+        'array' => ':attribute minimal :min item.',
+        'numeric' => ':attribute minimal :min.',
+        'string' => ':attribute minimal :min karakter.',
+    ],
+    'numeric' => ':attribute harus berupa angka.',
+    'regex' => 'Format :attribute tidak valid.',
+    'required' => ':attribute wajib diisi.',
+    'required_if' => ':attribute wajib diisi.',
+    'required_without' => ':attribute wajib diisi.',
+    'string' => ':attribute harus berupa teks.',
+    'unique' => ':attribute sudah dipakai.',
+
+    'custom' => [],
+
+    'attributes' => [
+        'username' => 'Username',
+        'password' => 'Password',
+        'name' => 'Nama',
+        'nama' => 'Nama',
+        'no_hp' => 'Nomor HP',
+        'role' => 'Peran',
+        'items' => 'Cucian',
+        'items.*.jenis_cucian_id' => 'Jenis cucian',
+        'items.*.jenis_layanan_id' => 'Jenis layanan',
+        'items.*.berat' => 'Berat',
+        'waktu_bayar' => 'Waktu bayar',
+        'metode_bayar' => 'Metode pembayaran',
+        'estimasi_selesai' => 'Estimasi selesai',
+        'durasi_hari' => 'Lama pengerjaan',
+        'is_cepat' => 'Layanan cepat',
+        'satuan' => 'Satuan',
+        'stok' => 'Stok',
+        'stok_minimum' => 'Batas minimum',
+        'jumlah' => 'Jumlah',
+        'keterangan' => 'Keterangan',
+        'tarif' => 'Tarif',
+    ],
+];
