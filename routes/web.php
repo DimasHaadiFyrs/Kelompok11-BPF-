@@ -54,10 +54,15 @@ Route::middleware('auth')->group(function () {
         Route::delete('/layanan-harga/layanan/{jenisLayanan}', [LayananHargaController::class, 'destroyLayanan'])->name('layanan.layanan.destroy');
         Route::post('/layanan-harga/tarif', [LayananHargaController::class, 'saveTarif'])->name('layanan.tarif.save');
         Route::delete('/layanan-harga/tarif/{id}', [LayananHargaController::class, 'destroyTarif'])->name('layanan.tarif.destroy');
-        
+
         Route::get('/karyawan', [KaryawanController::class, 'index'])->name('karyawan.index');
         Route::post('/karyawan', [KaryawanController::class, 'store'])->name('karyawan.store');
         Route::put('/karyawan/{user}', [KaryawanController::class, 'update'])->name('karyawan.update');
         Route::patch('/karyawan/{user}/reset-password', [KaryawanController::class, 'resetPassword'])->name('karyawan.reset');
+
+        Route::get('/cek', [PelangganController::class, 'cek'])->name('cek');
+        Route::post('/cek', [PelangganController::class, 'cari'])->middleware('throttle:10,1')->name('cek.cari');
+        Route::get('/cek/pesanan', [PelangganController::class, 'status'])->name('cek.status');
+        Route::post('/cek/keluhan', [PelangganController::class, 'keluhan'])->middleware('throttle:5,1')->name('cek.keluhan');
     });
 });

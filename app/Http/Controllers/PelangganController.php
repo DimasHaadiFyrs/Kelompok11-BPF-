@@ -37,4 +37,60 @@ class PelangganController extends Controller
         $pelanggan->load(['pesanans.details.jenisCucian', 'pesanans.details.jenisLayanan']);
         return view('pelanggan.show', compact('pelanggan'));
     }
+        public function cek()
+    {
+        return view('welcome');
+    }
+
+    public function cari(\Illuminate\Http\Request $request)
+    {
+        $data = $request->validate([
+            'no_nota' => 'required|string|max:30',
+            'hp_akhir' => 'required|digits:4',
+        ]);
+
+        $pesanan = \App\Models\Pesanan::with('pelanggan')->where('no_nota', trim($data['no_nota']))->first();
+        $hp = preg_replace('/\D/', '', $pesanan?->pelanggan?->no_hp ?? '');
+
+        if (! $pesanan || substr($hp, -4) !== $data['hp_akhir']) {
+            return back()->withInput()->withErrors(['no_nota' => 'Pesanan tidak ditemukan. Periksa nota dan nomor HP.']);
+        }
+
+        $request->session()->put('cek_pesanan', $pesanan->id);
+
+        return redirect()->route('cek.status');
+    }
+
+    public function status()
+    {
+        $pesanan = \App\Models\Pesanan::with(['details.jenisCucian', 'details.jenisLayanan'])
+            ->find(session('cek_pesanan'));
+
+        if (! $pesanan) {
+            return redirect()->route('cek');
+        }
+
+        $keluhans = \Illuminate\Support\Facades\DB::table('keluhans')
+            ->where('pesanan_id', $pesanan->id)->latest()->get();
+
+        return view('welcome', compact('pesanan', 'keluhans'));
+    }
+
+    public function keluhan(\Illuminate\Http\Request $request)
+    {
+        if (! session('cek_pesanan')) {
+            return redirect()->route('cek');
+        }
+
+        $data = $request->validate(['isi' => 'required|string|max:500']);
+
+        \Illuminate\Support\Facades\DB::table('keluhans')->insert([
+            'pesanan_id' => session('cek_pesanan'),
+            'isi' => $data['isi'],
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return back()->with('success', 'Keluhan terkirim.');
+    }
 }

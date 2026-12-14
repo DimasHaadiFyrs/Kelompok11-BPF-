@@ -114,6 +114,14 @@ return new class extends Migration
             $table->decimal('jumlah', 10, 2);
             $table->string('keterangan')->nullable();
             $table->timestamps();
+
+        Schema::create('keluhans', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('pesanan_id')->constrained('pesanans')->cascadeOnDelete();
+            $table->text('isi');
+            $table->string('status', 20)->default('Baru');
+            $table->timestamps();
+        });
         });
     }
 
@@ -126,5 +134,6 @@ return new class extends Migration
         Schema::dropIfExists('tarif_layanans');
         Schema::dropIfExists('jenis_layanans');
         Schema::dropIfExists('jenis_cucians');
+        Schema::dropIfExists('keluhans');
     }
 };
