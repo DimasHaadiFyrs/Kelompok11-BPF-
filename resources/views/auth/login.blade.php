@@ -28,6 +28,11 @@
                         </div>
                         <button type="submit" class="btn btn-primary w-100">Masuk</button>
                     </form>
+                    <div class="text-center mt-3">
+                        <a href="{{ route('cek') }}" class="btn btn-outline-secondary btn-sm w-100">
+                            Pelanggan? Cek Status Cucian & Kirim Keluhan
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>

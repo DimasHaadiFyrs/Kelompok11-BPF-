@@ -15,6 +15,11 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+Route::get('/cek', [PelangganController::class, 'cek'])->name('cek');
+Route::post('/cek', [PelangganController::class, 'cari'])->middleware('throttle:10,1')->name('cek.cari');
+Route::get('/cek/pesanan', [PelangganController::class, 'status'])->name('cek.status');
+Route::post('/cek/keluhan', [PelangganController::class, 'keluhan'])->middleware('throttle:5,1')->name('cek.keluhan');
+
 Route::middleware('auth')->group(function () {
     // Semua peran: Owner, Kasir, Operasional
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -59,10 +64,5 @@ Route::middleware('auth')->group(function () {
         Route::post('/karyawan', [KaryawanController::class, 'store'])->name('karyawan.store');
         Route::put('/karyawan/{user}', [KaryawanController::class, 'update'])->name('karyawan.update');
         Route::patch('/karyawan/{user}/reset-password', [KaryawanController::class, 'resetPassword'])->name('karyawan.reset');
-
-        Route::get('/cek', [PelangganController::class, 'cek'])->name('cek');
-        Route::post('/cek', [PelangganController::class, 'cari'])->middleware('throttle:10,1')->name('cek.cari');
-        Route::get('/cek/pesanan', [PelangganController::class, 'status'])->name('cek.status');
-        Route::post('/cek/keluhan', [PelangganController::class, 'keluhan'])->middleware('throttle:5,1')->name('cek.keluhan');
     });
 });
